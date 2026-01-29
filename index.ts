@@ -18,6 +18,10 @@ export function serialize(nums: number[]): string {
         const remainder = shiftedNum % (96 - NUMBER_OF_RESERVED_CHARS);
         const quotient = Math.floor(shiftedNum / (96 - NUMBER_OF_RESERVED_CHARS));
 
+        if (quotient > NUMBER_OF_RESERVED_CHARS) {
+            throw new Error('invalid number of reserved chars');
+        }
+
         if (quotient > 0) {
             result += String.fromCharCode(quotient + 31);
         }
